@@ -1,0 +1,64 @@
+# /egtc-fuel-system/.gitattributes
+
+# Enforce LF line endings for text files (Windows/Unix compatibility)
+*.js text eol=lf
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.sql text eol=lf
+*.env text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.lock text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.dockerfile text eol=lf
+Dockerfile text eol=lf
+
+# Binary files (no line ending conversion)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.ico binary
+*.svg binary
+*.mp4 binary
+*.avi binary
+*.mov binary
+*.mp3 binary
+*.wav binary
+
+# Merge strategies for config files
+*.sql merge=ours
+*.json merge=ours
+
+# Treat all .sh files as executable
+*.sh text eol=lf
+*.sh diff=javascript
+
+# GitLab CI
+.gitlab-ci.yml text eol=lf
+
+# GitHub Actions
+.github/workflows/** text eol=lf
+
+# Package lock files
+package-lock.json linguist-generated=true
+yarn.lock linguist-generated=true
+
+# Ignore file mode changes (for Windows users)
+* -crlf

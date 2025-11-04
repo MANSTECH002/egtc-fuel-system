@@ -1,0 +1,160 @@
+/egtc-fuel-system/
+├── docker-compose.yml                 # Docker setup with egtc-fuel.store
+├── .env                               # Environment variables
+├── .env.example                       # Template for .env
+├── .gitignore                         # Exclude sensitive files
+├── .gitattributes                     # Line ending consistency
+├── LICENSE                            # MIT license
+├── README.md                          # Project overview
+├── SECURITY.md                        # Vulnerability reporting
+│
+├── backend/                           # Node.js API
+│   ├── server.js
+│   ├── package.json
+│   ├── uploads/                       # Secure file storage (DO NOT COMMIT)
+│   │   ├── evidence/                  # Adjustment/delivery photos
+│   │   ├── invoices/                  # Supplier invoices
+│   │   └── dispenses/                 # Generator dispense photos
+│   │
+│   ├── config/
+│   │   └── db.js                      # MySQL connection
+│   │
+│   ├── middleware/
+│   │   ├── auth.js                    # JWT authentication
+│   │   └── authorize.js               # Role-based access (admin, fuel_manager, etc.)
+│   │
+│   ├── routes/
+│   │   ├── auth.js                    # Login/logout
+│   │   ├── admin.js                   # User/station/generator management
+│   │   ├── fuel-manager.js            # Fuel requests, station logs
+│   │   ├── storekeeper.js             # Daily logs, stock adjustments
+│   │   ├── vehicle-coordinator.js     # Vehicle chits, driver management
+│   │   ├── driver.js                  # Driver fuel requests
+│   │   ├── supplier.js                # Delivery confirmation, invoice submission
+│   │   ├── finance.js                 # Payments, reconciliation, mini statement
+│   │   ├── generator-operator.js      # Dispenses, pre-run checks
+│   │   └── reports.js                 # Analytics & exports
+│   │
+│   ├── services/
+│   │   ├── email.js                   # Email alerts (Nodemailer)
+│   │   ├── whatsapp.js                # WhatsApp alerts (Chat-API.com)
+│   │   └── audit.js                   # Immutable audit logging
+│   │
+│   └── scripts/
+│       ├── backup.sh                  # Daily GPG-encrypted backups
+│       ├── expiry-cron.js             # Auto-expire old chits
+│       ├── predict-usage.js           # Tank level predictions
+│       ├── calculate-performance.js   # Operator performance
+│       └── renew-ssl.sh               # SSL certificate renewal
+│
+├── frontend/                          # React PWA
+│   ├── public/
+│   │   ├── index.html
+│   │   ├── manifest.json              # PWA manifest (scope: https://egtc-fuel.store)
+│   │   ├── egtc-logo.png              # EGTC logo
+│   │   ├── egtc-logo-192.png          # PWA icon (192x192)
+│   │   └── egtc-logo-512.png          # PWA icon (512x512)
+│   │
+│   ├── src/
+│   │   ├── index.js
+│   │   ├── App.js
+│   │   ├── service-worker.js          # Offline support
+│   │   │
+│   │   ├── assets/
+│   │   │   └── styles/
+│   │   │       └── egtc-theme.css     # EGTC colors: #2C3E50, #3498DB, #2980B9
+│   │   │
+│   │   ├── components/
+│   │   │   ├── layout/
+│   │   │   │   ├── Header.js          # Navy blue header with logo
+│   │   │   │   ├── Sidebar.js         # Desktop navigation
+│   │   │   │   └── MobileNav.js       # Bottom nav for mobile
+│   │   │   │
+│   │   │   └── ui/
+│   │   │       ├── Button.js          # Sky blue buttons
+│   │   │       └── Card.js
+│   │   │
+│   │   ├── contexts/
+│   │   │   └── AuthContext.js         # Authentication state
+│   │   │
+│   │   ├── hooks/
+│   │   │   └── useOfflineQueue.js     # Offline data sync
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── auth/
+│   │   │   │   └── Login.js
+│   │   │   │
+│   │   │   ├── admin/                 # Admin dashboard
+│   │   │   │   ├── Dashboard.js
+│   │   │   │   ├── UserManagement.js
+│   │   │   │   ├── StationManagement.js
+│   │   │   │   ├── RegisterGenerator.js
+│   │   │   │   └── FuelTanks.js
+│   │   │   │
+│   │   │   ├── fuel-manager/          # Fuel Manager views
+│   │   │   │   ├── Requests.js
+│   │   │   │   ├── DailyLogs.js
+│   │   │   │   └── RequestsReport.js
+│   │   │   │
+│   │   │   ├── storekeeper/           # Storekeeper views
+│   │   │   │   ├── DailyLogForm.js
+│   │   │   │   └── AdjustmentRequest.js
+│   │   │   │
+│   │   │   ├── vehicle-coordinator/   # Vehicle Coordinator views
+│   │   │   │   ├── ChitForm.js
+│   │   │   │   └── DriverManagement.js
+│   │   │   │
+│   │   │   ├── driver/                # Driver views
+│   │   │   │   ├── Dashboard.js
+│   │   │   │   ├── RequestChit.js
+│   │   │   │   └── ChitHistory.js
+│   │   │   │
+│   │   │   ├── supplier/              # Supplier views
+│   │   │   │   ├── Dashboard.js
+│   │   │   │   ├── ConfirmChit.js
+│   │   │   │   ├── SubmitInvoice.js
+│   │   │   │   └── QrScanner.js
+│   │   │   │
+│   │   │   ├── finance/               # Finance views
+│   │   │   │   ├── Dashboard.js
+│   │   │   │   ├── PaymentForm.js
+│   │   │   │   ├── MiniStatement.js
+│   │   │   │   └── ReconciliationReport.js
+│   │   │   │
+│   │   │   ├── generator-operator/    # Generator Operator views
+│   │   │   │   ├── DispenseForm.js
+│   │   │   │   └── PreRunChecklist.js
+│   │   │   │
+│   │   │   └── reports/               # Analytics reports
+│   │   │       ├── GeneratorConsumption.js
+│   │   │       ├── StockForecast.js
+│   │   │       ├── VehicleEfficiency.js
+│   │   │       └── VarianceReport.js
+│   │   │
+│   │   └── utils/
+│   │       ├── constants.js           # Roles, fuel prices, EGTC colors
+│   │       └── helpers.js             # Date formatting, validation
+│   │
+│   └── Dockerfile                     # Frontend build
+│
+├── nginx/
+│   └── nginx.conf                     # Secure config for egtc-fuel.store
+│
+├── ssl/                               # SSL certificates (DO NOT COMMIT)
+│   ├── fullchain.pem
+│   └── privkey.pem
+│
+├── backups/                           # Encrypted backups (DO NOT COMMIT)
+│
+└── docs/                              # Documentation
+    ├── user-guides/                   # Role-specific PDF guides
+    │   ├── admin-guide.pdf
+    │   ├── fuel-manager-guide.pdf
+    │   ├── storekeeper-guide.pdf
+    │   ├── vehicle-coordinator-guide.pdf
+    │   ├── driver-guide.pdf
+    │   ├── supplier-guide.pdf
+    │   └── generator-operator-guide.pdf
+    │
+    ├── system-admin-manual.pdf        # Full system administration
+    └── api-documentation.md           # REST API reference
